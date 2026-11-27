@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123524">
+<title>Ficha de Estágio · Técnica &amp; Cuidado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#123524;--s:#7D9A86;--c:#A9BFAE;--o:#C9971F;--cr:#F6F1E4;--bg:#f4f6f3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#16241b;font-size:16px}
+header{position:sticky;top:0;z-index:10;background:var(--v);color:var(--cr);padding:calc(10px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0;flex:1;line-height:1.1}
+header small{display:block;font-family:Inter;font-size:11px;letter-spacing:.14em;color:var(--c);font-weight:600}
+.hb{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:600 14px Inter}
+main{max-width:640px;margin:0 auto;padding:14px 14px 120px}
+.hide{display:none!important}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 0 #e3e9e4}
+.sec{border-left:5px solid var(--a,#7D9A86)}
+.sec>h2{margin:0;font-size:16px;font-weight:800;color:var(--d,#123524);display:flex;align-items:center;gap:8px;cursor:pointer}
+.sec>h2::after{content:"▾";margin-left:auto;color:#9aa;transition:.2s}
+.sec.closed>h2::after{transform:rotate(-90deg)}
+.sec.closed .body{display:none}
+.body{margin-top:12px}
+label.t{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f7a68;margin:10px 0 4px}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea{width:100%;font:500 16px Inter;padding:11px 12px;border:1.5px solid #d4e0d7;border-radius:12px;background:#fbfcfb;color:#16241b;outline:none}
+input:focus,textarea:focus{border-color:var(--s);background:#fff}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #d4e0d7;background:#fff;border-radius:999px;padding:9px 14px;font:600 14px Inter;color:#2b3a31}
+.chip.on{background:var(--a,#2e8b57);border-color:var(--a,#2e8b57);color:#fff}
+.chip.on::before{content:"✓ "}
+.sv input{text-align:center;font-weight:700}
+.sv input.alto{border-color:#d9480f;background:#fff1e6}
+.sv input.baixo{border-color:#1971c2;background:#e7f1fb}
+.hint{font-size:12px;color:#6b7c71;margin-top:6px}
+.med{display:grid;grid-template-columns:96px 1fr 36px;gap:8px;margin-bottom:8px}
+.x{border:0;background:#f1e3e3;color:#a61e1e;border-radius:10px;font-weight:800}
+.add{border:1.5px dashed var(--s);background:#fff;color:var(--v);border-radius:12px;padding:10px;width:100%;font:700 14px Inter}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e1e8e2;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:9}
+.bar button{flex:1;max-width:200px;border:0;border-radius:14px;padding:13px 6px;font:700 14px Inter}
+.p1{background:var(--v);color:#fff}.p2{background:#25D366;color:#fff}.p3{background:var(--cr);color:var(--v)}
+.item{display:flex;gap:12px;align-items:center}
+.item .lt{width:52px;height:52px;border-radius:14px;background:var(--cr);display:flex;align-items:center;justify-content:center;font:800 15px Inter;color:var(--v);flex:none}
+.item b{display:block;font-size:16px}.item span{font-size:13px;color:#5f6f64}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:16px;background:var(--o);color:#fff;font:800 17px Inter;margin-bottom:14px}
+.note{font-size:13px;color:#4b5c51;background:var(--cr);border-radius:12px;padding:10px 12px;line-height:1.45}
+.empty{text-align:center;color:#6b7c71;padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#123524;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:20;pointer-events:none}
+.toast.show{opacity:1}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--cr)}
+#gate .box{background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center}
+#gate h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--v);margin:8px 0}
+#gate input{text-align:center;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+#gate button{margin-top:12px;width:100%;border:0;border-radius:14px;padding:14px;background:var(--v);color:#fff;font:700 16px Inter}
+.err{color:#a61e1e;font-size:14px;min-height:20px;margin-top:8px}
+@media print{header,.bar,.add,.x,.noprint{display:none!important}body{background:#fff;font-size:12px}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid;padding:8px}.sec.closed .body{display:block}.chip{display:none}.chip.on{display:inline-block;padding:2px 8px}main{padding:0}}
+</style>
+</head>
+<body>
+<div id="gate" class="hide"><div class="box">
+<svg viewBox="0 0 200 200" width="64" height="64"><g transform="translate(100 100)"><ellipse rx="22" ry="52" cy="-50" fill="#7d9a86"/><ellipse rx="22" ry="52" cy="50" fill="#7d9a86"/><ellipse rx="52" ry="22" cx="-50" fill="#a9bfae"/><ellipse rx="52" ry="22" cx="50" fill="#a9bfae"/><path d="M0 22 C-30 0 -26 -26 -9 -24 C-3 -23 0 -18 0 -14 C0 -18 3 -23 9 -24 C26 -26 30 0 0 22Z" fill="#c9971f" stroke="#F6F1E4" stroke-width="4"/></g></svg>
+<h2>Ficha de Estágio</h2>
+<p style="color:#4b5c51;font-size:15px">Digite o código de acesso que veio junto com o seu Caderno de Estágio.</p>
+<input id="code" type="text" placeholder="FCH-XXXX-XXXX" autocomplete="off">
+<button onclick="tryCode()">Entrar</button>
+<div class="err" id="err"></div>
+</div></div>
+
+<div id="app" class="hide">
+<header><h1><small>TÉCNICA &amp; CUIDADO</small><span id="htitle">Minhas fichas</span></h1><button class="hb hide" id="back" onclick="showList()">‹ Fichas</button></header>
+<main id="list">
+<button class="big" onclick="newFicha()">+ Nova ficha</button>
+<input type="text" id="busca" placeholder="🔎 Buscar por leito, iniciais ou diagnóstico" oninput="renderList()" style="margin-bottom:12px">
+<div id="items"></div>
+<p class="note">🔒 As fichas ficam salvas <b>só neste celular</b>, nada vai para a internet. Use apenas as <b>iniciais</b> do paciente: o nome completo e outros dados que identifiquem não devem sair do hospital.</p>
+</main>
+<main id="form" class="hide"></main>
+<div class="bar hide" id="bar">
+<button class="p3" onclick="copyText()">📋 Copiar</button>
+<button class="p2" onclick="whats()">WhatsApp</button>
+<button class="p1" onclick="window.print()">🖨️ PDF</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SALT='tc-fichaestagio';
+const HASHES=['3b46483769baaf886383499e6df730b8f035b998643b8b252ed926b6dfba11e4'];
+const KEY='fe_fichas', AK='fe_acesso';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryCode(){const c=document.getElementById('code').value.trim().toUpperCase();const h=await sha(c);
+ if(HASHES.includes(h)){try{localStorage.setItem(AK,h)}catch(e){}start()}else document.getElementById('err').textContent='Código não encontrado. Confira e tente de novo.'}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(F))}catch(e){toast('Não foi possível salvar neste navegador')}}
+let F=[],cur=null;
+
+const S=[
+{id:'id',t:'👤 Identificação',a:'#123524',f:[
+ {g:'g2',i:[['data','Data','date'],['hora','Hora','time']]},
+ {g:'g3',i:[['leito','Leito'],['ini','Iniciais'],['idade','Idade','number']]},
+ {g:'g2',i:[['sexo','Sexo'],['setor','Setor']]},
+ {i:[['diag','Diagnóstico']]},
+ {c:'prec',l:'⚠️ Precaução',o:['Nenhuma','Contato','Gotículas','Aerossóis']},
+ {c:'alerg',l:'💉 Alergias',o:['Não','Sim']},{i:[['alergq','Quais alergias']]}]},
+{id:'sv',t:'❤️ Sinais vitais',a:'#be123c',sv:1},
+{id:'av',t:'🧠 Avaliação geral',a:'#5f3dc4',f:[
+ {c:'consc',l:'Consciência',o:['Alerta','Sonolento','Confuso','Inconsciente']},
+ {c:'orient',l:'Orientação',o:['Orientado','Desorientado']},
+ {c:'mob',l:'Mobilidade',o:['Deambula','Independente','Auxílio parcial','Restrito ao leito','Acamado']},
+ {c:'risco',l:'Riscos',o:['Queda','Lesão por pressão','Broncoaspiração']}]},
+{id:'resp',t:'🫁 Respiratório',a:'#1971c2',f:[
+ {c:'o2',l:'Oxigênio',o:['Ar ambiente','Cateter nasal','Máscara','Venturi','Traqueostomia','Ventilação mecânica']},
+ {i:[['fluxo','Fluxo de O₂ (L/min)','number']]},
+ {c:'secr',l:'Secreção',o:['Não','Sim']},{i:[['secra','Aspecto da secreção']]}]},
+{id:'cv',t:'❤️ Cardiovascular',a:'#a61e4d',f:[
+ {c:'cv',l:'',o:['Monitorizado','Pulsos palpáveis','Perfusão adequada','Edema MMSS','Edema MMII','Sem alterações']},
+ {t:['cvobs','Observações']}]},
+{id:'ac',t:'🔌 Acessos e dispositivos',a:'#475569',f:[
+ {c:'acesso',l:'Acesso venoso',o:['Não possui','AVP','CVC','PICC']},
+ {c:'local',l:'Local',o:['MSD','MSE','MID','MIE']},
+ {i:[['dpunc','Data da punção','date']]},
+ {c:'aspac',l:'Aspecto',o:['Sem sinais flogísticos','Hiperemia','Dor','Infiltração','Extravasamento']},
+ {c:'disp',l:'Outros dispositivos',o:['SNE','SNG','Gastrostomia','SVD','Dreno','Colostomia','Traqueostomia']}]},
+{id:'nut',t:'🍽️ Nutrição e hidratação',a:'#b7791f',f:[
+ {c:'dieta',l:'Tipo',o:['Oral','Enteral','Parenteral','Jejum']},
+ {c:'aceit',l:'Aceitação',o:['Boa','Regular','Ruim']},{t:['nutobs','Observações']}]},
+{id:'el',t:'🚻 Eliminações',a:'#2e8b57',f:[
+ {c:'diur',l:'💧 Diurese',o:['Espontânea','SVD','Fralda','Ausente']},
+ {c:'urasp',l:'Aspecto da urina',o:['Clara','Amarela','Concentrada','Hematúria']},
+ {c:'evac',l:'🚽 Evacuação',o:['Sim','Não']},{i:[['evacd','Sem evacuar há quantos dias','number']]},
+ {c:'fezes',l:'Aspecto das fezes',o:['Normal','Pastosa','Líquida','Ressecada']}]},
+{id:'pele',t:'🩹 Pele e curativos',a:'#c2410c',f:[
+ {c:'pele',l:'',o:['Pele íntegra','Curativo','Lesão','LPP','Hematoma','Equimose']},{i:[['pelel','Local']]}]},
+{id:'med',t:'💊 Medicações e procedimentos',a:'#6d28d9',med:1},
+{id:'cuid',t:'✅ Cuidados realizados',a:'#2e8b57',f:[
+ {c:'cuid',l:'',o:['SSVV','HGT','Banho','Curativo','Mudança de decúbito','Aspiração','Medicação','Coleta de exames','Orientações ao paciente']},{i:[['cuido','Outros']]}]},
+{id:'obs',t:'📝 Observações importantes',a:'#8a5a00',f:[{t:['obs','']}]},
+{id:'pp',t:'🔄 Passagem de plantão',a:'#1971c2',f:[{t:['pp','']}]},
+{id:'apr',t:'🎓 Aprendizado do dia',a:'#c2410c',f:[{t:['proc','✨ Procedimento observado']},{t:['aprendi','📚 O que aprendi hoje']}]}];
+const SV=[['pa','PA','120x80'],['fc','FC','bpm'],['fr','FR','irpm'],['temp','Temp.','°C'],['spo2','SpO₂','%'],['hgt','HGT','mg/dL'],['dor','Dor 0-10','0-10']];
+const RANGE={fc:[60,100],fr:[12,20],temp:[35.5,37.2],spo2:[95,100],hgt:[70,180],dor:[0,0]};
+
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function inp(k,l,t){t=t||'text';const v=cur[k]??'';return `<div><label class="t">${l}</label><input type="${t}" ${t==='number'?'inputmode="decimal"':''} data-k="${k}" value="${esc(v)}"></div>`}
+function chips(k,l,o){const v=cur[k]||[];return `${l?`<label class="t">${l}</label>`:''}<div class="chips">${o.map(x=>`<button class="chip ${v.includes(x)?'on':''}" data-c="${k}" data-v="${esc(x)}">${x}</button>`).join('')}</div>`}
+function ta(k,l){return `${l?`<label class="t">${l}</label>`:''}<textarea data-k="${k}">${esc(cur[k]??'')}</textarea>`}
+function renderForm(){
+ let h='';
+ S.forEach(s=>{h+=`<div class="card sec" style="--a:${s.a};--d:${s.a}" id="s_${s.id}"><h2 onclick="this.parentNode.classList.toggle('closed')">${s.t}</h2><div class="body">`;
+  if(s.sv){h+=`<div class="g3 sv">${SV.map(([k,l,p])=>`<div><label class="t">${l}</label><input type="text" inputmode="${k==='pa'?'text':'decimal'}" placeholder="${p}" data-k="${k}" value="${esc(cur[k]??'')}"></div>`).join('')}</div><div class="hint">Cores: <span style="color:#d9480f;font-weight:700">laranja</span> acima e <span style="color:#1971c2;font-weight:700">azul</span> abaixo da referência do adulto. Sempre comunique alterações.</div>`}
+  else if(s.med){const m=cur.meds||[];h+=`<div id="meds">${m.map((x,i)=>`<div class="med"><input type="time" data-m="${i}" data-f="h" value="${esc(x.h)}"><input type="text" data-m="${i}" data-f="d" placeholder="Medicação ou procedimento" value="${esc(x.d)}"><button class="x" onclick="delMed(${i})">×</button></div>`).join('')}</div><button class="add" onclick="addMed()">+ Adicionar horário</button>`}
+  else s.f.forEach(b=>{if(b.c)h+=chips(b.c,b.l,b.o);else if(b.t)h+=ta(b.t[0],b.t[1]);else h+=`<div class="${b.g||''}">${b.i.map(x=>inp(...x)).join('')}</div>`});
+  h+='</div></div>'});
+ h+=`<button class="add noprint" style="border-color:#e0b4b4;color:#a61e1e" onclick="delFicha()">🗑️ Excluir esta ficha</button>`;
+ const el=document.getElementById('form');el.innerHTML=h;
+ el.querySelectorAll('[data-k]').forEach(i=>{i.addEventListener('input',()=>{cur[i.dataset.k]=i.value;cur.upd=Date.now();save();if(i.closest('.sv'))colorSV()})});
+ el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c,v=b.dataset.v;cur[k]=cur[k]||[];const ix=cur[k].indexOf(v);ix>=0?cur[k].splice(ix,1):cur[k].push(v);b.classList.toggle('on');save()}));
+ el.querySelectorAll('[data-m]').forEach(i=>i.addEventListener('input',()=>{cur.meds[i.dataset.m][i.dataset.f]=i.value;save()}));
+ colorSV();
+}
+function colorSV(){document.querySelectorAll('.sv input').forEach(i=>{i.classList.remove('alto','baixo');const k=i.dataset.k,v=i.value.replace(',','.');
+ if(k==='pa'){const m=v.match(/(\d+)\D+(\d+)/);if(m){const s=+m[1],d=+m[2];if(s>=140||d>=90)i.classList.add('alto');else if(s<90||d<60)i.classList.add('baixo')}return}
+ const n=parseFloat(v);if(isNaN(n)||!RANGE[k])return;if(n>RANGE[k][1])i.classList.add('alto');else if(n<RANGE[k][0])i.classList.add('baixo')})}
+function addMed(){cur.meds=cur.meds||[];cur.meds.push({h:'',d:''});save();renderForm();document.getElementById('s_med').scrollIntoView()}
+function delMed(i){cur.meds.splice(i,1);save();renderForm();document.getElementById('s_med').scrollIntoView()}
+function newFicha(){const d=new Date();const pad=n=>String(n).padStart(2,'0');
+ cur={id:Date.now(),upd:Date.now(),data:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,hora:`${pad(d.getHours())}:${pad(d.getMinutes())}`,meds:[]};F.unshift(cur);save();openF(cur.id)}
+function openF(id){cur=F.find(x=>x.id===id);renderForm();show('form');document.getElementById('htitle').textContent=(cur.leito?'Leito '+cur.leito:'Ficha')+(cur.ini?' · '+cur.ini:'');window.scrollTo(0,0)}
+function delFicha(){if(!confirm('Excluir esta ficha? Não dá para desfazer.'))return;F=F.filter(x=>x!==cur);save();showList()}
+function fmtD(s){if(!s)return'';const[a,m,d]=s.split('-');return `${d}/${m}/${a}`}
+function renderList(){const q=(document.getElementById('busca').value||'').toLowerCase();
+ const L=F.filter(x=>!q||[x.leito,x.ini,x.diag,x.setor].join(' ').toLowerCase().includes(q));
+ document.getElementById('items').innerHTML=L.length?L.map(x=>`<div class="card item" onclick="openF(${x.id})"><div class="lt">${esc(x.leito||'·')}</div><div><b>${esc(x.ini||'Sem iniciais')}${x.idade?', '+esc(x.idade)+' anos':''}</b><span>${esc(x.diag||'Sem diagnóstico')}<br>${fmtD(x.data)} ${esc(x.hora||'')}${x.setor?' · '+esc(x.setor):''}</span></div></div>`).join(''):`<div class="empty">Nenhuma ficha ainda.<br>Toque em <b>+ Nova ficha</b> para começar.</div>`}
+function show(w){['list','form'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==w));document.getElementById('bar').classList.toggle('hide',w!=='form');document.getElementById('back').classList.toggle('hide',w!=='form')}
+function showList(){document.getElementById('htitle').textContent='Minhas fichas';renderList();show('list');window.scrollTo(0,0)}
+function j(k){return (cur[k]||[]).join(', ')}
+function resumo(){const c=cur,L=[];const add=(l,v)=>{if(v&&String(v).trim())L.push(`${l}: ${v}`)};
+ L.push(`FICHA DE ESTÁGIO · ${fmtD(c.data)} ${c.hora||''}`);
+ add('Leito',c.leito);add('Paciente',[c.ini,c.idade?c.idade+' anos':'',c.sexo].filter(Boolean).join(', '));add('Setor',c.setor);add('Diagnóstico',c.diag);add('Precaução',j('prec'));
+ add('Alergias',(j('alerg')+(c.alergq?' ('+c.alergq+')':'')));
+ const sv=SV.filter(([k])=>c[k]).map(([k,l,p])=>`${l} ${c[k]}${p.match(/^[a-z%°]/i)&&k!=='pa'&&k!=='dor'?' '+p:''}`).join(' · ');add('SSVV',sv);
+ add('Consciência',[j('consc'),j('orient')].filter(Boolean).join(', '));add('Mobilidade',j('mob'));add('Riscos',j('risco'));
+ add('Respiratório',[j('o2'),c.fluxo?c.fluxo+' L/min':'',c.secr?.includes('Sim')?'secreção '+(c.secra||''):''].filter(Boolean).join(', '));
+ add('Cardiovascular',[j('cv'),c.cvobs].filter(Boolean).join('. '));
+ add('Acesso',[j('acesso'),j('local'),c.dpunc?'punção '+fmtD(c.dpunc):'',j('aspac')].filter(Boolean).join(', '));add('Dispositivos',j('disp'));
+ add('Dieta',[j('dieta'),j('aceit')?'aceitação '+j('aceit'):'',c.nutobs].filter(Boolean).join(', '));
+ add('Diurese',[j('diur'),j('urasp')].filter(Boolean).join(', '));add('Evacuação',[j('evac'),c.evacd?'há '+c.evacd+' dias':'',j('fezes')].filter(Boolean).join(', '));
+ add('Pele',[j('pele'),c.pelel].filter(Boolean).join(', '));
+ const m=(c.meds||[]).filter(x=>x.h||x.d).map(x=>`${x.h} ${x.d}`).join('; ');add('Medicações',m);
+ add('Cuidados',[j('cuid'),c.cuido].filter(Boolean).join(', '));add('Observações',c.obs);add('Passagem de plantão',c.pp);
+ return L.join('\n')}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+function copyText(){const t=resumo();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Resumo copiado ✓')).catch(()=>{prompt('Copie o resumo:',t)})}
+function whats(){if(!confirm('Vai abrir o WhatsApp com o resumo. Confira se não há dados que identifiquem o paciente antes de enviar.'))return;window.open('https://wa.me/?text='+encodeURIComponent(resumo()),'_blank')}
+function start(){document.getElementById('gate').classList.add('hide');document.getElementById('app').classList.remove('hide');F=ls(KEY,[]);showList()}
+(function(){let h=null;try{h=localStorage.getItem(AK)}catch(e){}if(h&&HASHES.includes(h))start();else document.getElementById('gate').classList.remove('hide')})();
+</script>
+</body>
+</html>
